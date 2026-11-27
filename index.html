@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repaso de Física y Química · 2.º ESO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f3;color:#1f2328;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+.w{max-width:1000px;margin:0 auto;padding:10px 12px}
+header,main{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 1px 3px #0002}
+header{margin-bottom:10px}
+main{padding:12px 16px}
+h1{font-size:1.05rem;margin:0 0 6px}
+h2{font-size:1.15rem;margin:0 0 4px}
+h3{font-size:1rem;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+p{margin:4px 0}
+.nv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ch{border:2px solid #b9d7ea;background:#eaf5fb;color:#1f2328;border-radius:999px;padding:3px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+.ch.dn{background:#dfeadf;border-color:#a3c1a5}
+.ch[aria-current=step]{background:#1f5f87;border-color:#1f5f87;color:#fff}
+.pb{height:8px;background:#e5e3dc;border-radius:9px;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:#4f8a5b;transition:width .4s}
+.pt{font-size:.9rem;margin:4px 0 0}
+.in{animation:fi .3s ease-out}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.acts{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.act{border:1px solid #dde3ea;border-radius:12px;padding:8px 12px;background:#fbfcfd}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:7px 0;border-top:1px solid #e6e8ec}
+.rq{flex:1 1 210px;min-width:0}
+.ff{flex:2 1 300px;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.fl{flex:1 1 190px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:.92rem}
+select,input[type=text]{font:inherit;color:#1f2328;background:#fff;border:2px solid #aab4c0;border-radius:8px;padding:6px 8px;width:100%;max-width:100%;min-width:0}
+.nw{display:flex;align-items:center;gap:6px}.nw input{width:110px}
+.un{font-weight:600}
+.fl.ok select,.fl.ok input{border-color:#4f8a5b;background:#eef6ee}
+.fl.bad select,.fl.bad input{border-color:#c0583c;background:#fdf1ed}
+select:disabled,input:disabled{opacity:1;color:#1f2328}
+.mk{font-weight:700}.fl.ok .mk{color:#2c6b3a}.fl.bad .mk{color:#a23c24}
+.rg{border:0;padding:0;margin:0;display:grid;gap:6px;width:100%}
+.sr{position:absolute;left:-9999px}
+.rb{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:2px solid #cfd6de;border-radius:10px;background:#fff;cursor:pointer}
+.rb:has(input:checked){background:#eaf5fb;border-color:#6aa6cc}
+.rb.ok{background:#e3efe4;border-color:#4f8a5b}.rb.bad{background:#fdf1ed;border-color:#c0583c}
+.rb input{margin-top:4px}
+.msg{flex:1 1 100%;border-radius:8px;padding:7px 10px;margin:4px 0;border-left:5px solid}
+.msg.bad{background:#fbeee9;color:#5a2418;border-color:#c0583c}
+.msg.okm{background:#e3efe4;color:#1d3b25;border-color:#4f8a5b}
+.msg.hp,.fm{background:#ece8f7;color:#2d2650;border-color:#8a78c9}
+.msg.note{background:#e6f2fa;color:#17384e;border-color:#5b9cc4}
+.fm{border-left:5px solid #8a78c9;border-radius:8px;padding:6px 10px;margin:6px 0}
+.bd{font-size:.8rem;font-weight:600;border-radius:999px;padding:1px 10px}
+.bd.okb{background:#dfeadf;color:#1d3b25}.bd.hp{background:#ece8f7;color:#2d2650}
+.btn{background:#1f5f87;color:#fff;border:2px solid #1f5f87;border-radius:10px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer;transition:background .2s}
+.btn:hover{background:#174a6b}
+.btn.sec{background:#ece8f7;color:#2d2650;border-color:#a99bd9}.btn.sec:hover{background:#ddd6f2}
+.btn:disabled{opacity:.45;cursor:default}
+.sbtn{flex:0 0 auto}
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%}
+.ob{font:inherit;color:#1f2328;background:#fff;border:2px solid #aab4c0;border-radius:10px;padding:10px;cursor:pointer}
+.ob:hover:not(:disabled){background:#eaf5fb}
+.ob.ok{background:#e3efe4;border-color:#4f8a5b}.ob.bad{background:#fdf1ed;border-color:#c0583c}
+.ob:disabled{cursor:default}.ob:disabled:not(.ok){opacity:.55}
+.hd{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:center;margin-bottom:6px}.hd h1{margin:0}.tb{display:flex;flex-wrap:wrap;gap:6px}.sm{padding:4px 10px;font-size:.85rem}
+.wide{font-size:18px}.wide .w{max-width:none;padding:8px 16px}
+.one .rq{flex:1 1 100%;font-size:1.15rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ft{display:flex;justify-content:space-between;margin-top:10px}
+:focus-visible{outline:3px solid #6a4fc0;outline-offset:2px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3em;text-align:center}
+.fr>span:first-child{border-bottom:2px solid #1f2328;padding:0 .5em 2px}.fr>span:last-child{padding:2px .5em 0}
+.res{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.res div{flex:1 1 180px;background:#e6f2fa;border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;font-size:1.1rem}
+ul{margin:4px 0 8px;padding-left:20px}
+@media(max-width:600px){.cn{display:none}.nw input{width:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="hd"><h1>Repaso de Física y Química · 2.º ESO</h1><div class="tb"><button class="btn sec sm" id="fs">Pantalla completa</button><button class="btn sec sm" id="rb" data-rs="blk">Reiniciar bloque</button><button class="btn sec sm" data-rs="all">Reiniciar todo</button></div></div>
+<nav id="nv" class="nv" aria-label="Bloques"></nav>
+<div class="pb" id="pb" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100"><i id="pf"></i></div>
+<p class="pt" id="pt"></p>
+</header>
+<main id="m"></main>
+<div class="ft"><button class="btn sec" id="pv" data-d="-1">Anterior</button><button class="btn" id="nx" data-d="1">Siguiente</button></div>
+</div>
+<script>
+const KEY='repaso-fq-2eso-v1';
+let ST={b:0,f:{},r:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.r&&typeof x.b==='number')ST=Object.assign(ST,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const $=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const N=(k,lab,a,u,h)=>({k,t:'n',lab,a,u,h});
+const M=(k,lab,o,h)=>({k,t:'r',lab,o:sh(o),a:o[0],h});
+const Q=(k,lab,o,a,h,s)=>({k,t:'s',lab,o:s?sh(o):o,a,h});
+const calc=(q,a,u,h,e)=>({q,f:[N('v','',a,u,h)],e});
+const mcq=(q,o,h,e)=>({q,f:[M('v','',o,h)],e});
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const F={
+m:`<p>Porcentaje en masa = ${fr('masa de soluto (g)','<b>masa de la disolución completa</b> (g)')} × 100</p><p>El denominador es la <b>masa de la disolución completa</b> (soluto + disolvente), no solo la del disolvente.</p>`,
+v:`<p>Porcentaje en volumen = ${fr('volumen de soluto (mL)','<b>volumen de la disolución completa</b> (mL)')} × 100</p><p>El denominador es el <b>volumen de la disolución completa</b>, no solo el del disolvente.</p>`,
+g:`<p>Concentración (g/L) = ${fr('masa de soluto (g)','<b>volumen de la disolución completa</b> (L)')}</p><p>El denominador es el <b>volumen de la disolución completa</b>, expresado en litros.</p>`};
+const T4=['elemento','compuesto','mezcla homogénea','mezcla heterogénea'];
+const mk=(q,a,e,h)=>({q,f:[{k:'c',t:'b',lab:'Tipo de material',o:T4,a,h}],e});
+const TECH=['tamización','filtración','decantación','imantación','destilación','cristalización'];
+const BASE=['Distinto tamaño de los granos; los más pequeños atraviesan la malla.','El filtro retiene las partículas sólidas y deja pasar el líquido.','Los líquidos no se mezclan y tienen distinta densidad.','El imán atrae al hierro.','Distinta volatilidad de los componentes; el vapor se condensa para recoger el líquido.','La disolución se concentra y se forman cristales.'];
+const bs=(q,o,h,e)=>({q,f:[{k:'c',t:'b',lab:q.replace(/<[^>]+>/g,''),o:sh(o),a:o[0],h}],e});
+const DC=['diluida','concentrada','saturada'];
+const sep=(q,i,h1,h2)=>({q,f:[Q('t','Técnica',TECH,TECH[i],h1,1),Q('b','¿En qué se basa?',BASE,BASE[i],h2,1)],e:`<b>${TECH[i][0].toUpperCase()+TECH[i].slice(1)}</b>: ${BASE[i]}`});
+const hEl='Fíjate en cuántos elementos distintos aparecen en la fórmula.',hCo='Es una sustancia pura, pero con átomos de más de un elemento.',hMx='Observa si se distingue una sola fase o varias.';
+const B=[
+{n:'Clasificar',t:'Bloque 1 · Clasificar materiales',acts:[
+{id:'1a',t:'Clasificar muestras',q:'Pulsa el tipo de material. Verás al momento si es correcto y pasarás al siguiente ejemplo.',one:1,auto:1,rows:[
+mk('<b>Hierro puro</b> (Fe)','elemento','El hierro puro tiene un solo tipo de átomo: es un elemento.',hEl),
+mk('<b>Nitrógeno puro</b> (N₂)','elemento','Aunque tiene dos átomos, son del mismo elemento: es un elemento.',{compuesto:'Los dos átomos son del mismo elemento.',_:hEl}),
+mk('<b>Agua destilada</b> (H₂O)','compuesto','El agua destilada es una sustancia pura con átomos de dos elementos distintos: es un compuesto.',hCo),
+mk('<b>Dióxido de carbono puro</b> (CO₂)','compuesto','El CO₂ puro tiene átomos de dos elementos distintos: es un compuesto.',hCo),
+mk('<b>Agua con azúcar</b> totalmente disuelta','mezcla homogénea','El azúcar disuelto no se distingue del agua: una sola fase, mezcla homogénea.',hMx),
+mk('<b>Agua y aceite</b> en dos capas','mezcla heterogénea','Se ven dos capas distintas: es una mezcla heterogénea.',hMx),
+mk('<b>Oxígeno puro</b> (O₂)','elemento','Aunque tiene dos átomos, son del mismo elemento: el O₂ es un elemento.',{compuesto:'Los dos átomos son del mismo elemento.',_:hEl}),
+mk('<b>Sal común pura</b> (NaCl)','compuesto','El NaCl puro tiene átomos de dos elementos, sodio y cloro: es un compuesto.',hCo),
+mk('<b>Arena y agua</b> sin agitar','mezcla heterogénea','La arena se distingue del agua: hay varias fases, mezcla heterogénea.',hMx),
+mk('<b>Cobre puro</b> (Cu)','elemento','El cobre puro tiene un solo tipo de átomo: es un elemento.',hEl),
+mk('<b>Agua con sal</b> totalmente disuelta','mezcla homogénea','La sal disuelta no se ve: una sola fase, mezcla homogénea.',hMx),
+mk('<b>Amoníaco puro</b> (NH₃)','compuesto','El NH₃ tiene átomos de nitrógeno e hidrógeno: es un compuesto.',hCo),
+mk('<b>Hidrógeno puro</b> (H₂)','elemento','Aunque tiene dos átomos, son del mismo elemento: es un elemento.',{compuesto:'Los dos átomos son del mismo elemento.',_:hEl}),
+mk('<b>Granito</b> (se ven granos de distintos minerales)','mezcla heterogénea','Se distinguen granos de varios minerales: es una mezcla heterogénea.',hMx),
+mk('<b>Aire limpio</b> (sin polvo ni gotas)','mezcla homogénea','Los gases del aire están mezclados en una sola fase: mezcla homogénea.',hMx),
+mk('<b>Metano puro</b> (CH₄)','compuesto','El CH₄ tiene átomos de carbono e hidrógeno: es un compuesto.',hCo)]}]},
+{n:'Disoluciones',t:'Bloque 2 · Disoluciones: soluto, disolvente y tipos',seq:1,acts:[
+{id:'d1',t:'Soluto y disolvente',q:'Pulsa la respuesta correcta. Verás al momento si lo es.',one:1,auto:1,after:'<b>Soluto</b>: lo que se disuelve. <b>Disolvente</b>: donde se disuelve, y suele ser el componente en mayor cantidad. Juntos forman la <b>disolución</b>.',rows:[
+bs('El <b>soluto</b> es…',['la sustancia que se disuelve','la sustancia en la que se disuelve','el recipiente donde se prepara','la mezcla completa'],'Piensa en qué le pasa al azúcar cuando cae en el agua.','El soluto es la sustancia que <b>se disuelve</b>.'),
+bs('El <b>disolvente</b> es…',['la sustancia en la que se disuelve el soluto','la sustancia que se disuelve','la mezcla completa','siempre un sólido'],'Es el medio que recibe y reparte al soluto.','El disolvente es la sustancia <b>en la que se disuelve</b> el soluto.'),
+bs('<b>Agua con azúcar.</b> ¿Cuál es el soluto?',['azúcar','agua','el vaso'],'Es lo que desaparece a la vista al disolverse.','El azúcar se disuelve: es el <b>soluto</b>.'),
+bs('<b>Agua con azúcar.</b> ¿Cuál es el disolvente?',['agua','azúcar','el vaso'],'Es donde se disuelve el azúcar.','El azúcar se disuelve <b>en el agua</b>: el agua es el disolvente.'),
+bs('<b>Tintura de yodo</b>: yodo disuelto en alcohol. ¿Cuál es el soluto?',['yodo','alcohol','agua'],'¿Qué sustancia se disuelve en la otra?','El yodo se disuelve en el alcohol: es el <b>soluto</b>.'),
+bs('<b>Tintura de yodo</b>: yodo disuelto en alcohol. ¿Cuál es el disolvente?',['alcohol','yodo','agua'],'Es la sustancia en la que se disuelve el yodo.','El <b>alcohol</b> es el disolvente.'),
+bs('<b>Refresco con gas</b>: dióxido de carbono (CO₂) disuelto en agua. ¿Cuál es el soluto?',['dióxido de carbono','agua','el envase'],'El soluto también puede ser un gas.','El CO₂ es lo que se disuelve: es el <b>soluto</b>, aunque sea un gas.'),
+bs('Se mezclan <b>5 g de sal</b> con <b>200 mL de agua</b>. ¿Cuál es el disolvente?',['agua','sal','ninguno'],'Suele ser el componente que está en mayor cantidad.','El agua está en mayor cantidad y en ella se disuelve la sal: es el <b>disolvente</b>.')]},
+{id:'d2',t:'Diluida, concentrada o saturada',q:'Pulsa la respuesta correcta.',one:1,auto:1,after:'<b>Diluida</b>: poco soluto. <b>Concentrada</b>: mucho soluto. <b>Saturada</b>: ya no admite más soluto a esa temperatura. Diluida y concentrada se <b>comparan</b>; después se miden con g/L y con porcentajes.',rows:[
+bs('Una disolución con <b>poco soluto</b> para la cantidad de disolvente es…',DC,'Compara la cantidad de soluto con la de disolvente.','Poco soluto: disolución <b>diluida</b>.'),
+bs('Una disolución con <b>mucho soluto</b>, pero que todavía admitiría más, es…',['concentrada','diluida','saturada'],'Hay mucho soluto, pero aún no se ha llegado al límite.','Mucho soluto sin llegar al límite: <b>concentrada</b>.'),
+bs('Una disolución que <b>ya no admite más soluto</b> a esa temperatura es…',['saturada','diluida','concentrada'],'Si añades más soluto, ya no se disuelve.','Ya no admite más soluto: <b>saturada</b>.'),
+bs('<b>1 g</b> de sal en <b>1 L</b> de agua. Es una disolución…',['diluida','concentrada','saturada'],'Es muy poca sal para tanta agua.','Es muy poca sal para un litro: <b>diluida</b>.'),
+bs('Se añade sal al agua y llega un momento en que <b>se queda sal sin disolver en el fondo</b>. La disolución es…',['saturada','diluida','concentrada'],'Ya no se disuelve más sal.','Si sobra soluto sin disolver, la disolución está <b>saturada</b>.'),
+bs('Dos vasos con el <b>mismo volumen</b> de agua: A lleva <b>5 g</b> de azúcar y B lleva <b>40 g</b>. ¿Cuál está más concentrada?',['La B','La A','Las dos igual'],'Con el mismo volumen, tiene más concentración la que lleva más soluto.','La B tiene más soluto en el mismo volumen: está <b>más concentrada</b>.'),
+bs('A una disolución concentrada se le <b>añade agua</b> sin cambiar el soluto. Queda…',['más diluida','más concentrada','con más soluto'],'El soluto es el mismo, pero hay más disolvente.','Con el mismo soluto y más disolvente queda <b>más diluida</b>.'),
+bs('Dos tazas iguales de café: una lleva <b>1</b> cucharadita de azúcar y la otra <b>5</b>. La segunda está…',['más concentrada','más diluida','igual de concentrada'],'El volumen es igual: fíjate en la cantidad de azúcar.','Más azúcar en el mismo volumen: <b>más concentrada</b>.')]},
+{id:'d3',t:'¿Es una disolución?',q:'Pulsa la respuesta correcta.',one:1,auto:1,after:'Una <b>disolución</b> es una mezcla <b>homogénea</b>: no se distinguen sus componentes. Puede ser líquida, gaseosa o sólida.',rows:[
+bs('<b>Sal</b> totalmente disuelta en agua.',['Sí, es una disolución','No, es una mezcla heterogénea'],'¿Se distingue la sal en el agua?','No se ve la sal: es una mezcla homogénea, una <b>disolución líquida</b>.'),
+bs('<b>Arena</b> en agua: la arena se ve y se deposita.',['No, es una mezcla heterogénea','Sí, es una disolución'],'La arena no se disuelve: se distingue del agua.','La arena no se disuelve y se distingue: <b>mezcla heterogénea</b>.'),
+bs('<b>Aire limpio</b> (nitrógeno, oxígeno y otros gases).',['Sí, es una disolución','No, es una mezcla heterogénea'],'Los gases se mezclan en una sola fase.','Es una mezcla homogénea de gases: una <b>disolución gaseosa</b>.'),
+bs('<b>Agua y aceite</b> en dos capas.',['No, es una mezcla heterogénea','Sí, es una disolución'],'¿Se ve una sola fase o dos?','Se ven dos capas: <b>mezcla heterogénea</b>.'),
+bs('<b>Latón</b>: aleación de cobre y cinc con aspecto uniforme.',['Sí, es una disolución','No, es una mezcla heterogénea'],'El aspecto es uniforme: una sola fase.','Es una mezcla homogénea sólida: una <b>disolución sólida</b> (aleación).')]}]},
+{n:'Separar',t:'Bloque 3 · Elegir una técnica de separación',acts:[{id:'2a',t:'Casos de separación',q:'En cada caso, elige la <b>técnica</b> y <b>en qué se basa</b>. Se comprueban por separado.',rows:[
+sep('Separar <b>arena</b> de <b>grava</b>.',0,'Son dos sólidos secos: ¿qué los diferencia a simple vista?','Piensa en qué distingue a los granos de ambos sólidos.'),
+sep('Retirar <b>tiza en polvo</b> sin disolver del <b>agua</b>.',1,'Hay un sólido sin disolver en un líquido y se quiere dejar pasar solo el líquido.','¿Qué pasa con las partículas sólidas y con el líquido al atravesar un material poroso?'),
+sep('Separar <b>agua</b> y <b>aceite</b> que forman dos capas.',2,'Son dos líquidos que forman capas separadas.','Una propiedad hace que un líquido quede encima del otro.'),
+sep('Recuperar <b>limaduras de hierro</b> mezcladas con <b>sal seca</b>.',3,'Piensa en una propiedad física que solo tiene una de las sustancias.','¿Qué hace un imán con el hierro?'),
+sep('Recoger, a partir de <b>agua y etanol</b>, un líquido más rico en etanol que la mezcla inicial.',4,'Es una mezcla de líquidos miscibles: hay que calentar y condensar.','Piensa en qué líquido pasa antes a vapor al calentar.'),
+sep('Obtener <b>cristales de sal</b> a partir de agua salada por evaporación lenta de parte del agua.',5,'Se quiere recuperar el soluto sólido dejando evaporar parte del agua.','Al evaporarse el agua, ¿qué le pasa a la concentración de sal?')]}]},
+{n:'% masa y volumen',t:'Bloque 4 · Porcentaje en masa y en volumen',g:1,acts:[
+{id:'3a',t:'Ejemplo 1 · Porcentaje en masa',q:'Se disuelven <b>20 g</b> de azúcar en <b>180 g</b> de agua.',seq:1,formula:F.m,rows:[
+calc('<b>Paso 1.</b> Calcula la masa total de la disolución.',200,'g','La disolución incluye soluto y disolvente: súmalos.','20 g + 180 g = <b>200 g</b> de disolución.'),
+calc('<b>Paso 2.</b> Calcula el porcentaje en masa.',10,'% en masa','Divide la masa de azúcar entre la masa de la <b>disolución completa</b> y multiplica por 100.','(20 ÷ 200) × 100 = <b>10 % en masa</b>.'),
+mcq('<b>Paso 3.</b> ¿Qué significa <b>10 % en masa</b>?',['10 g de azúcar por cada 100 g de disolución','10 g de azúcar por cada 100 g de agua','10 g de disolución por cada 100 g de azúcar','10 mL de azúcar por cada 100 mL de disolución'],'Los 100 de referencia son de disolución completa y ambas cantidades son masas.','Hay <b>10 g de azúcar por cada 100 g de disolución</b>, no por cada 100 g de agua.')]},
+{id:'3b',t:'Ejemplo 2 · Porcentaje en volumen',q:'Se añaden <b>35 mL</b> de etanol y se completa con agua hasta obtener <b>0,25 L</b> de disolución. Una etiqueta indica <b>«14 % en volumen»</b>.',seq:1,formula:F.v,rows:[
+calc('<b>Paso 1.</b> Expresa el volumen de la disolución en mL.',250,'mL','Recuerda que 1 L = 1000 mL.','0,25 L × 1000 = <b>250 mL</b>.'),
+calc('<b>Paso 2.</b> Calcula el porcentaje en volumen.',14,'% en volumen','Divide el volumen de etanol entre el volumen de la <b>disolución completa</b>, ambos en mL.','(35 ÷ 250) × 100 = <b>14 % en volumen</b>.'),
+mcq('<b>Paso 3.</b> ¿Es correcta la etiqueta?',['Sí, es correcta','No: el resultado es 35 %','No: el resultado es 16 %'],'Compara tu resultado del paso anterior con la etiqueta.','<b>Sí</b>: el cálculo da 14 %, igual que la etiqueta.'),
+mcq('<b>Paso 4.</b> ¿Qué significa <b>14 % en volumen</b>?',['14 mL de etanol por cada 100 mL de disolución','14 mL de etanol por cada 100 mL de agua','14 mL de disolución por cada 100 mL de etanol','14 g de etanol por cada 100 g de disolución'],'Los 100 de referencia son de disolución completa y ambas cantidades son volúmenes.','Hay <b>14 mL de etanol por cada 100 mL de disolución</b>.')]}]},
+{n:'g/L',t:'Bloque 5 · Concentración en g/L, masa y volumen',seq:1,i:'En una demostración se preparan <b>500 mL</b> de disolución con <b>16 g</b> de sal.',acts:[
+{id:'4a',t:'a) Concentración',q:'¿Cuál es la concentración de la disolución?',seq:1,formula:F.g,rows:[
+calc('<b>Paso 1.</b> Expresa 500 mL en litros.',0.5,'L','1000 mL = 1 L.','500 mL = <b>0,500 L</b>.'),
+calc('<b>Paso 2.</b> Calcula la concentración.',32,'g/L','Divide los gramos de sal entre los litros de disolución.','16 ÷ 0,500 = <b>32 g/L</b>.')]},
+{id:'4b',t:'b) Masa de sal',q:'¿Qué masa de sal hay en <b>125 mL</b> de la misma disolución?',seq:1,rows:[
+calc('<b>Paso 1.</b> Expresa 125 mL en litros.',0.125,'L','1000 mL = 1 L.','125 mL = <b>0,125 L</b>.'),
+calc('<b>Paso 2.</b> Calcula la masa de sal.',4,'g','Multiplica la concentración (32 g/L) por el volumen en litros.','32 × 0,125 = <b>4 g</b>.')]},
+{id:'4c',t:'c) Volumen necesario',q:'¿Qué volumen de esa disolución contiene <b>8 g</b> de sal?',after:'<b>Comprobación:</b> 8 g es la mitad de 16 g, así que el volumen debe ser la mitad de 500 mL: <b>250 mL</b>.',rows:[
+{q:'Escribe el volumen en las dos unidades.',f:[N('l','Volumen en litros',0.25,'L','Divide los gramos entre la concentración: g ÷ (g/L) da litros.'),N('m','Volumen en mililitros',250,'mL','Multiplica los litros por 1000.')],e:'8 ÷ 32 = <b>0,25 L</b> = <b>250 mL</b>.'}]}]},
+{n:'Comparar',t:'Bloque 6 · Interpretar una comparación sencilla',g:1,i:'Se añade la <b>misma cantidad de azúcar</b> a dos vasos con <b>igual cantidad de agua</b>: uno con agua fría y otro con agua templada. Tiempo hasta disolverse:<div class="res"><div><b>Agua fría</b><b>50 s</b></div><div><b>Agua templada</b><b>20 s</b></div></div>',after:'<b>Más rápido</b> no significa <b>más cantidad</b>: en esta prueba se disolvió la misma cantidad de azúcar en los dos vasos y lo que se compara es el <b>tiempo</b> (20 s frente a 50 s).',acts:[
+{id:'5a',t:'a) Soluto y disolvente',rows:[mcq('¿Cuál es el soluto y cuál es el disolvente?',['Soluto: azúcar; disolvente: agua','Soluto: agua; disolvente: azúcar','Soluto: azúcar; disolvente: el vaso','Soluto: agua fría; disolvente: agua templada'],'El soluto es lo que se disuelve; el disolvente es donde se disuelve.','El <b>azúcar</b> se disuelve (soluto) en el <b>agua</b> (disolvente).')]},
+{id:'5b',t:'b) Agitación justa',rows:[mcq('Para que la comparación sea justa, ¿qué deben hacer con la agitación?',['Remover ambos vasos de la misma manera','Remover más el vaso de agua fría para compensar','Remover solo el vaso de agua templada','No remover ninguno y mirar la hora'],'Solo debe cambiar la temperatura; lo demás se mantiene igual.','Si solo cambia la temperatura, el resultado depende de ella: se remueve <b>igual</b> en ambos.')]},
+{id:'5c',t:'c) Vaso más rápido',rows:[mcq('¿En qué vaso se disolvió más rápido el azúcar?',['En el de agua templada, porque tardó menos','En el de agua fría, porque tardó más','En el de agua templada, porque se disolvió más azúcar','En los dos igual, porque se usó la misma cantidad de azúcar'],'Compara los tiempos: más rápido significa menos tiempo.','Con agua templada tardó <b>20 s</b>, menos que los <b>50 s</b> del agua fría.')]},
+{id:'5d',t:'d) Precaución',rows:[mcq('Si usan una placa para templar el agua, ¿qué precaución evita una quemadura?',['Evitar tocar la superficie caliente y dejarla enfriar antes de manipularla','Tocar la placa para comprobar si está caliente','Retirar el vaso con las manos desnudas nada más apagarla','Echar agua sobre la placa para enfriarla rápido'],'Piensa en cómo queda una placa caliente justo después de usarla.','La placa sigue caliente tras apagarla: no se toca y se deja <b>enfriar</b> antes de manipularla.')]}]}
+];
+const SUM=B.length;ST.b=Math.min(ST.b,SUM);
+const ACT={};B.forEach(b=>b.acts.forEach(a=>ACT[a.id]=a));
+const R=id=>ST.r[id]||(ST.r[id]={a:{},ok:{},bad:{},att:0,done:0,help:0,msg:''});
+const rid=(A,i)=>A.id+'.'+i;
+const vis=(A,i)=>!A.seq||A.rows.slice(0,i).every((_,j)=>R(rid(A,j)).done);
+const aDone=A=>A.rows.every((_,i)=>R(rid(A,i)).done);
+const aHelp=A=>A.rows.some((_,i)=>R(rid(A,i)).help);
+const bDone=b=>b.acts.every(aDone);
+const num=v=>{v=v.replace(/\s/g,'').replace(',','.');return /^\d+(\.\d*)?$/.test(v)?parseFloat(v):null};
+function fld(id,f,st){
+const v=st.a[f.k]??'',ok=st.ok[f.k],bad=st.bad[f.k],d=(ok||st.done)?' disabled':'',c=ok?' ok':bad?' bad':'';
+const at=`data-r="${id}" data-k="${f.k}"`,mk=`<span class="mk" aria-hidden="true">${ok?' ✔':bad?' ✖':''}</span>`;
+if(f.t==='r')return `<fieldset class="rg"><legend class="sr">${f.lab||'Elige una opción'}</legend>${f.o.map(o=>`<label class="rb${v===o?c:''}"><input type="radio" name="${id}.${f.k}" value="${esc(o)}" ${at}${v===o?' checked':''}${d}><span>${o}</span></label>`).join('')}</fieldset>`;
+if(f.t==='b')return `<div class="bg" role="group" aria-label="${f.lab}">${f.o.map(o=>`<button class="ob${v===o?c:''}" data-pick="${id}" data-k="${f.k}" data-v="${esc(o)}"${d}>${v===o&&ok?'✔ ':v===o&&bad?'✖ ':''}${o}</button>`).join('')}</div>`;
+if(f.t==='s')return `<label class="fl${c}"><span>${f.lab}${mk}</span><select ${at}${d}><option value="">Elige una opción…</option>${f.o.map(o=>`<option value="${esc(o)}"${v===o?' selected':''}>${o}</option>`).join('')}</select></label>`;
+return `<label class="fl${c}">${f.lab?`<span>${f.lab}</span>`:''}<span class="nw"><input type="text" inputmode="decimal" autocomplete="off" aria-label="${f.lab||'Respuesta'} (${f.u})" value="${esc(v)}" ${at}${d}><span class="un">${f.u}</span>${mk}</span></label>`}
+function rowH(A,i){
+const id=rid(A,i),row=A.rows[i],st=R(id);
+let m='';
+if(st.done)m=`<div class="msg ${st.help?'hp':'okm'}" role="status"><b>${st.help?'Solución explicada: ':'✔ Correcto. '}</b>${row.e}</div>`;
+else if(st.msg)m=`<div class="msg bad" role="status">${st.msg}</div>`;
+const sb=(!st.done&&st.att>=2)?`<button class="btn sec sbtn" data-sol="${id}">Ver solución explicada</button>`:'';
+const nx=(st.done&&A.one&&i<A.rows.length-1)?`<button class="btn sbtn" data-nx="${id}">Siguiente ejemplo</button>`:'';
+return `<div class="row"><div class="rq">${row.q}</div><div class="ff">${row.f.map(f=>fld(id,f,st)).join('')}</div>${m}${sb}${nx}</div>`}
+function actH(A){
+const d=aDone(A),h=aHelp(A);
+let ix=-1;if(A.one)ix=A.rows.findIndex((_,i)=>!R(rid(A,i)).adv);
+const rows=A.one?(ix<0?'':`<p><b>Ejemplo ${ix+1} de ${A.rows.length}</b></p>`+rowH(A,ix)):A.rows.map((_,i)=>vis(A,i)?rowH(A,i):'').join('');
+const fm=A.formula?`<div class="bar"><button class="btn sec" data-fm="${A.id}" aria-expanded="${!!ST.f[A.id]}">${ST.f[A.id]?'Ocultar fórmula':'Ver fórmula'}</button></div>${ST.f[A.id]?`<div class="fm">${A.formula}</div>`:''}`:'';
+return `<section class="act${A.one?' one':''}" id="a-${A.id}"><h3>${A.t}${d?`<span class="bd ${h?'hp':'okb'}">${h?'Con ayuda':'Resuelto sin ver la solución'}</span>`:''}</h3>${A.q?`<p>${A.q}</p>`:''}${fm}${rows}${d||A.auto?'':`<div class="bar"><button class="btn" data-chk="${A.id}">Comprobar</button></div>`}${d&&A.after?`<div class="msg note">${A.after}</div>`:''}</section>`}
+function blockH(i,anim){
+const b=B[i],acts=b.acts.filter((a,j)=>!b.seq||b.acts.slice(0,j).every(aDone)).map(actH).join('');
+return `<div class="${anim?'in':''}"><h2 id="ttl" tabindex="-1">${b.t}</h2>${b.i?`<p>${b.i}</p>`:''}<div class="acts${b.g?' g2':''}">${acts}</div>${bDone(b)&&b.after?`<div class="msg note" style="margin-top:10px">${b.after}</div>`:''}</div>`}
+function sumH(){
+let ok=0,hp=0,pe=0,fp=-1;
+const cards=B.map((b,i)=>{
+const items=b.acts.map(a=>{const d=aDone(a),h=aHelp(a);if(d){h?hp++:ok++}else{pe++;if(fp<0)fp=i}return `<li>${a.t}: <b>${d?(h?'Con ayuda':'Resuelto sin ver la solución'):'Pendiente'}</b></li>`}).join('');
+const st=bDone(b)?(b.acts.some(aHelp)?'Completado con ayuda':'Completado sin ver soluciones'):'Pendiente';
+return `<div class="act"><h3>${b.t}</h3><p><b>${st}</b></p><ul>${items}</ul><button class="btn sec" data-go="${i}">Ir al bloque</button></div>`}).join('');
+return `<div class="in"><h2 id="ttl" tabindex="-1">Resumen</h2><p>Resueltas sin ver la solución: <b>${ok}</b> · Con ayuda: <b>${hp}</b> · Pendientes: <b>${pe}</b></p><div class="acts g2">${cards}</div><div class="bar">${pe?`<button class="btn" data-go="${fp}">Volver a las actividades pendientes</button>`:'<p><b>¡No queda ninguna actividad pendiente!</b></p>'}<button class="btn sec" data-rs="all">Reiniciar todo</button></div></div>`}
+function render(anim){
+const tot=B.reduce((s,b)=>s+b.acts.length,0),dn=B.reduce((s,b)=>s+b.acts.filter(aDone).length,0);
+$('nv').innerHTML=B.map((b,i)=>`<button class="ch${bDone(b)?' dn':''}" data-go="${i}"${ST.b===i?' aria-current="step"':''}>${i+1}<span class="cn"> ${b.n}</span>${bDone(b)?' ✔':''}</button>`).join('')+`<button class="ch" data-go="${SUM}"${ST.b===SUM?' aria-current="step"':''}>Resumen</button>`;
+$('pt').textContent=`${dn} de ${tot} actividades completadas`;
+$('pf').style.width=(dn/tot*100)+'%';$('pb').setAttribute('aria-valuenow',Math.round(dn/tot*100));
+$('m').innerHTML=ST.b<SUM?blockH(ST.b,anim):sumH();
+$('pv').disabled=ST.b===0;$('nx').disabled=ST.b===SUM;$('rb').disabled=ST.b===SUM}
+const hint=(f,v)=>(typeof f.h==='object'?(f.h[v]||f.h._):f.h)||'Revisa este paso.';
+function chkRow(row,id){
+const st=R(id),val=[],wr=[];
+for(const f of row.f){
+if(st.ok[f.k])continue;
+const v=String(st.a[f.k]??'').trim();
+if(!v){val.push(f.t==='n'?`Escribe un número${f.lab?' en «'+f.lab+'»':''} (en ${f.u}).`:`Elige una opción${f.lab?' en «'+f.lab+'»':''}.`);continue}
+let good;
+if(f.t==='n'){const x=num(v);if(x===null){val.push('Escribe solo el número, sin letras ni unidad. Puedes usar coma o punto decimal.');continue}good=Math.abs(x-f.a)<1e-9}
+else good=v===f.a;
+if(good){st.ok[f.k]=1;delete st.bad[f.k]}else{st.bad[f.k]=1;wr.push(f)}}
+if(row.f.every(f=>st.ok[f.k])){st.done=1;st.msg=''}
+else if(val.length)st.msg='<b>Falta algo.</b> '+val.join(' ');
+else{st.att++;st.msg='<b>Todavía no.</b> '+wr.map(f=>(row.f.length>1?'«'+f.lab+'»: ':'')+hint(f,st.a[f.k])).join(' ')}}
+function after(A,sel){
+save();render(0);
+const el=document.querySelector(`[data-chk="${A.id}"]`)||document.querySelector(sel);
+if(el)el.focus({preventScroll:true})}
+function go(n){ST.b=Math.max(0,Math.min(SUM,n));save();render(1);window.scrollTo(0,0);const t=$('ttl');if(t)t.focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+const t=e.target.closest('button');if(!t)return;
+const d=t.dataset;
+if(d.chk){const A=ACT[d.chk];A.rows.forEach((row,i)=>{const id=rid(A,i);if(vis(A,i)&&!R(id).done)chkRow(row,id)});after(A,'#a-'+A.id+' .msg')}
+else if(d.sol){const k=d.sol.lastIndexOf('.'),A=ACT[d.sol.slice(0,k)],row=A.rows[+d.sol.slice(k+1)],st=R(d.sol);
+row.f.forEach(f=>{if(!st.ok[f.k]){st.a[f.k]=f.t==='n'?String(f.a).replace('.',','):f.a;st.ok[f.k]=1}delete st.bad[f.k]});
+st.done=1;st.help=1;st.msg='';after(A,'#a-'+A.id+' .msg')}
+else if(d.pick){const k=d.pick.lastIndexOf('.'),A=ACT[d.pick.slice(0,k)],st=R(d.pick);if(st.done)return;
+st.a[d.k]=d.v;chkRow(A.rows[+d.pick.slice(k+1)],d.pick);save();render(0);
+const el=document.querySelector('#a-'+A.id+' [data-nx]')||document.querySelector('#a-'+A.id+' .ob.bad')||document.querySelector('#a-'+A.id+' .msg');if(el){el.tabIndex=el.tabIndex<0?-1:el.tabIndex;el.focus({preventScroll:true})}}
+else if(d.nx){const k=d.nx.lastIndexOf('.'),A=ACT[d.nx.slice(0,k)];R(d.nx).adv=1;save();render(0);const el=document.querySelector('#a-'+A.id+' .ob');if(el)el.focus({preventScroll:true})}
+else if(d.fm){ST.f[d.fm]=!ST.f[d.fm];save();render(0);const b=document.querySelector(`[data-fm="${d.fm}"]`);if(b)b.focus({preventScroll:true})}
+else if(d.go!==undefined)go(+d.go);
+else if(d.d)go(ST.b+ +d.d);
+else if(d.rs)rs(t)});
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{
+const t=e.target;if(!t.dataset||!t.dataset.r)return;
+const st=R(t.dataset.r);st.a[t.dataset.k]=t.value;delete st.bad[t.dataset.k];save()}));
+let arm=null;
+function rs(t){
+const l=t.textContent;
+if(arm&&arm.t===t){clearTimeout(arm.i);t.textContent=arm.l;const k=t.dataset.rs;arm=null;doReset(k);return}
+if(arm){clearTimeout(arm.i);arm.t.textContent=arm.l}
+const i=setTimeout(()=>{t.textContent=l;arm=null},4000);
+arm={t,l,i};t.textContent='¿Seguro? Pulsa otra vez'}
+function doReset(k){
+if(k==='all'){ST={b:0,f:{},r:{}};save();go(0);return}
+B[ST.b].acts.forEach(a=>{Object.keys(ST.r).forEach(x=>{if(x.startsWith(a.id+'.'))delete ST.r[x]});delete ST.f[a.id]});
+save();render(1);window.scrollTo(0,0)}
+const de=document.documentElement,fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+const inFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const wide=()=>document.body.classList.contains('wide');
+const lab=()=>{$('fs').textContent=(inFs()||wide())?'Salir de pantalla completa':'Pantalla completa'};
+$('fs').onclick=async()=>{
+if(inFs()){try{await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return}
+if(wide()){document.body.classList.remove('wide');lab();return}
+try{const f=de.requestFullscreen||de.webkitRequestFullscreen;if(!f)throw 0;await f.call(de)}
+catch(e){document.body.classList.add('wide');lab()}};
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{document.body.classList.toggle('wide',!!inFs());lab()}));
+render(1);
+</script>
+</body>
+</html>
